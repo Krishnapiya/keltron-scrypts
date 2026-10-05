@@ -1057,3 +1057,13 @@ ON awb.complaint_registration_status_history
 USING btree (changed_by);
 
 --------------Athul Krishna  on 15 Sep -------------------------------------------------
+
+ALTER TABLE master.animal_species
+ADD COLUMN parent_id BIGINT NULL;
+
+ALTER TABLE master.animal_species
+ADD CONSTRAINT fk_animal_species_parent
+FOREIGN KEY (parent_id)
+REFERENCES master.animal_species(id);
+
+--------------Athul Krishna  on 05 october -------------------------------------------------
