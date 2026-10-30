@@ -1067,3 +1067,59 @@ FOREIGN KEY (parent_id)
 REFERENCES master.animal_species(id);
 
 --------------Athul Krishna  on 05 october -------------------------------------------------
+
+ALTER TABLE awb.pet_shop_detail 
+ADD COLUMN pan_number VARCHAR(10);
+INSERT INTO awb.document_type
+    (code, name, entity_scope, mandatory, active)
+VALUES
+    ('PAN_CARD', 'PAN Card', 'PET_SHOP', TRUE, TRUE)
+ON CONFLICT (code, entity_scope)
+DO UPDATE SET
+    name = EXCLUDED.name,
+    mandatory = TRUE,
+active = TRUE;
+
+
+INSERT INTO awb.document_type (code, name, entity_scope, mandatory, active) 
+VALUES ('PAN_CARD', 'PAN Card', 'DOG_BREEDER', TRUE, TRUE) ON CONFLICT (code, entity_scope) 
+DO UPDATE SET name = EXCLUDED.name, mandatory = TRUE, active = TRUE;
+
+ALTER TABLE awb.dog_breeder_detail
+ADD COLUMN pan_number VARCHAR(10);
+
+INSERT INTO master.animal_species (species_name, is_active, parent_id)
+VALUES ('Other', TRUE, NULL)
+ON CONFLICT (species_name)
+DO UPDATE SET is_active = TRUE;
+
+ALTER TABLE awb.pet_shop_proposed_animal 
+ADD COLUMN IF NOT EXISTS custom_species_name VARCHAR(120), 
+ADD COLUMN IF NOT EXISTS custom_breed_name VARCHAR(120);
+
+
+ALTER TABLE awb.dog_breeder_breed
+    ADD COLUMN IF NOT EXISTS species_id BIGINT,
+    ADD COLUMN IF NOT EXISTS custom_species_name VARCHAR(120),
+    ADD COLUMN IF NOT EXISTS custom_breed_name VARCHAR(120),
+    ADD COLUMN IF NOT EXISTS description TEXT,
+    ADD COLUMN IF NOT EXISTS price_offered NUMERIC(12, 2),
+    ADD COLUMN IF NOT EXISTS display_order INTEGER NOT NULL DEFAULT 0;
+
+   
+   
+
+ALTER TABLE awb.dog_breeder_breed
+ADD CONSTRAINT fk_awb_dog_breeder_species
+FOREIGN KEY (species_id)
+REFERENCES master.animal_species(id);
+
+
+UPDATE awb.dog_breeder_breed b
+SET species_id = s.id
+FROM master.animal_species s
+WHERE LOWER(TRIM(b.breed_name)) = LOWER(s.species_name)
+  AND LOWER(TRIM(s.species_name)) IN ('dog', 'cat')
+  AND b.species_id IS NULL;
+
+--------------Athul Krishna  on 30 october -------------------------------------------------
