@@ -198,7 +198,6 @@ CREATE INDEX IF NOT EXISTS idx_awb_311_workflow_app ON awb.application_workflow(
 -- -----------------------------------------------------------------------------
 
 CREATE SEQUENCE IF NOT EXISTS awb.seq_pet_shop_application START 1;
-BEGIN;
 -- Ensure ADMIN role exists
 INSERT INTO master.role_master (role_name)
 VALUES ('ADMIN')
