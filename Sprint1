@@ -1139,7 +1139,7 @@ CREATE TABLE IF NOT EXISTS awb.pet_shop_certificate (
     id BIGSERIAL PRIMARY KEY,
     application_id BIGINT NOT NULL,
     certificate_number VARCHAR(100) NOT NULL,
-    district_id INTEGER NOT NULL,
+    district_id BIGINT NOT NULL,
     district_code VARCHAR(10) NOT NULL,
     issue_year INTEGER NOT NULL,
     serial_number INTEGER NOT NULL,
@@ -1154,6 +1154,7 @@ CREATE TABLE IF NOT EXISTS awb.pet_shop_certificate (
     CONSTRAINT uk_psc_district_year_serial UNIQUE (district_code, issue_year, serial_number),
     CONSTRAINT fk_psc_application FOREIGN KEY (application_id) REFERENCES awb.registration_application(id),
     CONSTRAINT fk_psc_district FOREIGN KEY (district_id) REFERENCES awb.district(id)
+);
 
 --------------Athul Krishna  on 06 November  -------------------------------------------------
 
