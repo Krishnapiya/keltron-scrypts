@@ -1078,9 +1078,15 @@ DO UPDATE SET
 active = TRUE;
 
 
-INSERT INTO awb.document_type (code, name, entity_scope, mandatory, active) 
-VALUES ('PAN_CARD', 'PAN Card', 'DOG_BREEDER', TRUE, TRUE) ON CONFLICT (code, entity_scope) 
-DO UPDATE SET name = EXCLUDED.name, mandatory = TRUE, active = TRUE;
+INSERT INTO awb.document_type
+(code, name, entity_scope, mandatory, active)
+VALUES
+('PAN_CARD', 'PAN Card', 'DOG_BREEDER', TRUE, TRUE)
+ON CONFLICT (code, entity_scope)
+DO UPDATE SET
+    name = EXCLUDED.name,
+    mandatory = TRUE,
+    active = TRUE;
 
 ALTER TABLE awb.dog_breeder_detail
 ADD COLUMN pan_number VARCHAR(10);
