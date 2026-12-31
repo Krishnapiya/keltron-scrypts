@@ -1157,4 +1157,5 @@ CREATE TABLE IF NOT EXISTS awb.pet_shop_certificate (
 );
 
 --------------Athul Krishna  on 06 November  -------------------------------------------------
-
+ALTER TABLE awb.dogbreeder_registration_inspection
+ADD COLUMN IF NOT EXISTS inspection_date_visible BOOLEAN DEFAULT FALSE;
